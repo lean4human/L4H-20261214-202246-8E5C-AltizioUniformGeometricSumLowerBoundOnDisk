@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-202246-8E5C-AltizioUniformGeometricSumLowerBoundOnDisk",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "14702e90ea151200fb87bb334f3c16981ec3de72ea8c1f4871238007b663c6b3",
+      "source": {
+        "revision": "5006d74b5dd5704535cda19ade979e93169343f3",
+        "path": "README.md",
+        "sha256": "e232a6f53cdbcc64d9d0b974f92cbfbb7161fd971ac84b0575b991a7ca10d276",
+        "authors": [
+          "David Altizio"
+        ],
+        "locator": "Section 4.3, Remark 3, item 2, printed and PDF p. 19.",
+        "prior_credit": "David Altizio posed the conjecture and proved a weaker estimate in Theorem 8. The Trureturing contributors supplied a Lean proof of the full conjecture."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that, for every positive integer $n$ and every $z\\in B$,\n$$\n\\min\\{n,2\\pi\\}\\le \\left|\\sum_{k=0}^{n-1}z^k\\right|\n$$",
+          "title": "Altizio’s uniform lower bound for geometric sums on a closed disk",
+          "value": "The bound controls the modulus of the finite geometric sum uniformly over all positive lengths and all points of the closed disk."
+        },
+        "zh": {
+          "statement": "证明对任意正整数 $n$ 和任意 $z\\in B$，都有\n$$\n\\min\\{n,2\\pi\\}\\le \\left|\\sum_{k=0}^{n-1}z^k\\right|\n$$",
+          "title": "Altizio 关于闭圆盘上有限几何和的一致下界",
+          "value": "该不等式同时控制所有正整数项数和闭圆盘上所有点处的有限几何和的模。"
+        }
+      }
+    }
+  }
 }
