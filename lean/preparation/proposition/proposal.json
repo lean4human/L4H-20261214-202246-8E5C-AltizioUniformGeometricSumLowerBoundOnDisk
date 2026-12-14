@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every positive integer $n$",
+      "id": "positive-length",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B=\\{z\\in\\mathbb{C}:|z-2|\\le 1\\}$ be the closed disk.",
+      "id": "closed-disk",
+      "lean_fragment": "∀ z : ℂ, ‖z - 2‖ ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $z\\in\\mathbb{C}$, write $G_n(z)=\\sum_{k=0}^{n-1}z^k=1+z+\\cdots+z^{n-1}$, denoted $(z)_n$ in the paper. In particular, $G_n(1)=n$.",
+      "id": "geometric-sum",
+      "lean_fragment": "∑ k ∈ Finset.range n, z ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\min\\{n,2\\pi\\}",
+      "id": "real-minimum",
+      "lean_fragment": "min (n : ℝ) (2 * Real.pi)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\min\\{n,2\\pi\\}\\le \\left|\\sum_{k=0}^{n-1}z^k\\right|",
+      "id": "uniform-inequality",
+      "lean_fragment": "min (n : ℝ) (2 * Real.pi) ≤ ‖∑ k ∈ Finset.range n, z ^ k‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5006d74b5dd5704535cda19ade979e93169343f3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the lower bound for every positive length and every point of the closed disk. The formal proof reduces the estimate to the circle, uses exact polynomial certificates for lengths up to fifteen, and handles all larger lengths with analytic estimates.",
+      "credit": "David Altizio posed the conjecture in Remark 3 and proved the weaker estimate in Theorem 8. The Trureturing contributors supplied the Lean proof of the stronger bound.",
+      "motivation": "Altizio uses lower bounds for finite geometric sums in his study of a disk free of Stern polynomial zeros. After proving a bound with a cutoff of eleven halves, he asks whether the cutoff can be raised to twice pi.",
+      "statement": "Prove that, for every positive integer $n$ and every $z\\in B$,\n$$\n\\min\\{n,2\\pi\\}\\le \\left|\\sum_{k=0}^{n-1}z^k\\right|\n$$",
+      "title": "Altizio’s uniform lower bound for geometric sums on a closed disk"
+    },
+    "zh": {
+      "contribution": "Lean 命题覆盖所有正整数长度和闭圆盘上的每个点。形式化证明把估计归约到圆周，对十五及以下的长度使用精确多项式证书，对所有更长的情形使用解析估计。",
+      "credit": "David Altizio 在注三中提出猜想，并在定理八中证明较弱的估计。Trureturing 贡献者给出了加强版的 Lean 证明。",
+      "motivation": "Altizio 在研究 Stern 多项式的无零点圆盘时用到有限几何和的下界。他证明了以二分之十一为截断值的估计，并提出将截断值提高到圆周率的两倍。",
+      "statement": "证明对任意正整数 $n$ 和任意 $z\\in B$，都有\n$$\n\\min\\{n,2\\pi\\}\\le \\left|\\sum_{k=0}^{n-1}z^k\\right|\n$$",
+      "title": "Altizio 关于闭圆盘上有限几何和的一致下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-202246-8E5C-AltizioUniformGeometricSumLowerBoundOnDisk",
+  "review_scope": {
+    "boundary_cases": "n = 1 时 G₁ 恒为 1。z = 1 在圆周上，Gₙ(1) = n。由 6 < 2π < 7，n 从 1 到 6 时取下界 n，从 7 起取 2π。实施证明另在 n = 15 与 16 之间切换方法。",
+    "correspondence": {
+      "conclusion": "整个长度为 n 的有限几何和的复模至少为实数 n 与 2π 的较小值。两侧都是实数，比较允许等号。",
+      "correspondence": "Target 第 6 行完整实现量词及闭圆盘假设。第 7 行的 Finset.range n 包含恰好 0 到 n−1 这些指数，复范数表示模，n 转成实数后与 2π 取最小值。固定 Trureturing 声明 claim 的命题体与 Target 逐字相同，result 证明这个 claim。https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L38-L40 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L698-L708",
+      "definitions": "第 2 节把 (z)ₙ 定义为幂次从 0 到 n−1 的多项式，并给出 (1)ₙ = n。第 3 节在 Theorem 5 后定义 B 为以 2 为圆心、半径为 1 的闭圆盘。冻结 README 第 16 行明列两项定义。https://arxiv.org/pdf/2511.03847v1#page=4 https://arxiv.org/pdf/2511.03847v1#page=9",
+      "hypotheses": "对任意自然数 n 假设 0 < n，对任意复数 z 假设 ‖z − 2‖ ≤ 1。n 无上界，z 可在圆盘内部或边界，二者独立取值。",
+      "reviewer": "site-review-bE43tTS7qAtBau2Q8WtBWkkPrrhvGHGavXMNXkfKUpM",
+      "scope": "审查对象是修订 1 的冻结题面和 Remark 3 第 2 项。Remark 3 第 1 项给出辅助多项式的最大值。Remark 4 另述 n|z| 的次数分类及归一化几何和最小值的极限。归功核对覆盖论文、登记、固定上游证明、Reg、Blueprint 和 Library，实施件按源码静态核对。https://arxiv.org/pdf/2511.03847v1#page=19 https://arxiv.org/pdf/2511.03847v1#page=20",
+      "source_statement": "David Altizio 在《Zeros of Stern polynomials in the complex plane》arXiv:2511.03847v1 第 4.3 节 Remark 3 第 2 项提出该猜想。印刷页和 PDF 页均为 19。该项沿用 Theorem 8 对任意正整数 n 与 z ∈ B 的设定，把下界从 min(n, 11/2) 提高到 min(n, 2π)。https://arxiv.org/pdf/2511.03847v1#page=16 https://arxiv.org/pdf/2511.03847v1#page=19"
+    },
+    "dependencies": "Target 导入 Mathlib 并开启 BigOperators，使用复数、复范数、实数 π 和有限和。现成证明从 AltizioGeometricSumDisk 导入几何和、非零性和圆周恒等式，并使用复分析最大模原理、整系数多项式证书和三角函数估计。https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L11-L35",
+    "domains": "n 取全部正整数。z 取欧氏闭圆盘 B 的全部复点。求和项为复数，模、最小值和次序在实数中解释。",
+    "nonvacuity": "每个正整数长度都可取圆心 z = 2 和切点 z = 1。二者分别给出模 2ⁿ−1 和 n。最小长度 n = 1 时全盘达到下界。",
+    "preparer": "site-publication-5006d74b5dd5704535cda19ade979e93169343f3",
+    "reviewer": "site-review-bE43tTS7qAtBau2Q8WtBWkkPrrhvGHGavXMNXkfKUpM",
+    "source_sha256": "e232a6f53cdbcc64d9d0b974f92cbfbb7161fd971ac84b0575b991a7ca10d276",
+    "target_digest": "14702e90ea151200fb87bb334f3c16981ec3de72ea8c1f4871238007b663c6b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Altizio"
+    ],
+    "locator": "Section 4.3, Remark 3, item 2, printed and PDF p. 19.",
+    "path": "README.md",
+    "prior_credit": "David Altizio posed the conjecture and proved a weaker estimate in Theorem 8. The Trureturing contributors supplied a Lean proof of the full conjecture.",
+    "revision": "5006d74b5dd5704535cda19ade979e93169343f3",
+    "sha256": "e232a6f53cdbcc64d9d0b974f92cbfbb7161fd971ac84b0575b991a7ca10d276"
+  },
+  "source_digest": "e232a6f53cdbcc64d9d0b974f92cbfbb7161fd971ac84b0575b991a7ca10d276",
+  "sources": {
+    "README.md": {
+      "sha256": "e232a6f53cdbcc64d9d0b974f92cbfbb7161fd971ac84b0575b991a7ca10d276"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ z : ℂ, ‖z - 2‖ ≤ 1 →\n    min (n : ℝ) (2 * Real.pi) ≤ ‖∑ k ∈ Finset.range n, z ^ k‖\n",
+    "state": "preparing",
+    "target_digest": "14702e90ea151200fb87bb334f3c16981ec3de72ea8c1f4871238007b663c6b3"
+  },
+  "target_id": "proposition"
+}
