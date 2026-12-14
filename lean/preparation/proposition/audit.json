@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 1 属于题域，n = 0 使蕴含的前提不成立。15 和 16 都属于题域，分别进入有限证书和解析估计。",
+      "clause": "positive-length",
+      "conclusion": "每个正整数长度都覆盖。固定 result 在引入任意 n 后，用 n ≤ 15 与 n ≥ 16 穷尽所需长度。",
+      "definitions": "在自然数中，0 < n 等价于 1 ≤ n。这里 n 是求和项数，最高指数为 n−1。",
+      "dependencies": "只需自然数次序来表示长度限制。证明最终分支用自然数的离散次序。",
+      "hypotheses": "原文 Theorem 8 的正整数假设在紧接证明之后的加强猜想中继续适用。",
+      "nonvacuity": "取 n = 1、z = 2，前提成立，几何和为 2⁰ = 1，且下界为 1。",
+      "quantifiers": "外层全称量化 n ∈ ℕ，然后以 0 < n 为前提对给定 n 断言后续命题。每个正整数都唯一对应一个满足此条件的自然数。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 6 行。量词引自 Altizio 第 4 页的定义和第 16 页 Theorem 8 的设定，并用于第 19 页 Remark 3 第 2 项。https://arxiv.org/pdf/2511.03847v1#page=4 https://arxiv.org/pdf/2511.03847v1#page=16 https://arxiv.org/pdf/2511.03847v1#page=19",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "z = 1 和 z = 3 都满足等号。圆心 z = 2 满足严格不等式。z = 0 距圆心 2，处于圆盘外。",
+      "clause": "closed-disk",
+      "conclusion": "对任意盘内 z，从 |z−2| ≤ 1 得 Re z ≥ 1。若 Gₙ(z) = 0，几何和恒等式给出 zⁿ = 1，故 |z| = 1，只可能是 z = 1。然而 Gₙ(1) = n > 0。因此 1/Gₙ 在盘内全纯且在闭盘连续。对它应用最大模原理，可取圆周点 w 使 |Gₙ(w)| ≤ |Gₙ(z)|，从而圆周下界适用于任意盘内点。",
+      "definitions": "复范数 ‖z − 2‖ 是 z 到实轴上点 2 的欧氏距离，因此条件 ‖z − 2‖ ≤ 1 与 z ∈ B 等价。",
+      "dependencies": "用复范数的距离表达、有限几何和恒等式和复分析最大模原理。圆周归约对应固定证明的 exists_boundary_sum_norm_le。",
+      "hypotheses": "半径取 1，圆心取复数 2，非严格不等号纳入整个圆周。",
+      "nonvacuity": "每个 n 都有内部点 z = 2、实边界点 z = 1 及非实边界点 z = 2 + i。",
+      "quantifiers": "每个固定正整数 n 都要检验任意 z ∈ ℂ，只要 z 满足闭圆盘条件。",
+      "scope_and_credit": "逐字证据为 README 第 16 行、Target 第 6 行。闭圆盘来自 Altizio 第 9 页，第 15 页重申。https://arxiv.org/pdf/2511.03847v1#page=9 https://arxiv.org/pdf/2511.03847v1#page=15 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L42-L70",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时仅有 k = 0。z = 1 时幂次和保留多项式值，几何商公式须按连续延拓解释。",
+      "clause": "geometric-sum",
+      "conclusion": "逐项乘 z−1 并消去相邻项，得 (z−1)Gₙ(z) = zⁿ−1。z = 1 时直接求和得到 n 个 1，因此 Gₙ(1) = n 且其复模为 n。",
+      "definitions": "逐项 z^k 是复数的自然次幂。Finset.range n 的元素数为 n，故首项为 z⁰ = 1，末项为 zⁿ⁻¹，整数幂求和就是原文的 (z)ₙ。",
+      "dependencies": "使用 Finset.range、有限求和、复幂及 geom_sum_mul，z = 1 的计算依赖有限和共有 n 项。",
+      "hypotheses": "n 为正整数，所以求和包含常数项。幂次和定义在整个复平面，并在盘内取值检验不等式。",
+      "nonvacuity": "取 n = 2、z = 2，和为 1 + 2 = 3。这同时检验常数项和终止指数。",
+      "quantifiers": "每个 n 和 z 决定一个有限和，求和变量 k 恰在 0 ≤ k < n 时取值。",
+      "scope_and_credit": "逐字证据为 README 第 16 行、Target 第 7 行。记号与单位点取值由 Altizio 第 4 页定义，固定证明中对 z = 1 单独求值。https://arxiv.org/pdf/2511.03847v1#page=4 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L268-L282",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 6 时下界为 6，n = 7 时下界为 2π。证明使用的 15 与 16 是推导的分界。",
+      "clause": "real-minimum",
+      "conclusion": "3 < π < 3.15 给出 6 < 2π < 7。因此对 1 ≤ n ≤ 6，下界为 n，对 n ≥ 7，下界为 2π。边界点 z = 1 在前一范围达到等号。",
+      "definitions": "自然数 n 经标准嵌入成为实数。Real.pi 是标准实圆周率，2 * Real.pi 与实数 n 在同一线性序中取最小值。",
+      "dependencies": "实数全序、自然数到实数的嵌入和 π 的实数界。Reg 直接以相同最小值为实际读出。",
+      "hypotheses": "Altizio 的加强猜想将 Theorem 8 中的常数 11/2 提高为 2π，并保留关于 n 的同一个最小值结构。",
+      "nonvacuity": "n = 1 和 n = 7 实现最小值的两个分支，且各自可取 z = 1。",
+      "quantifiers": "每个正整数 n 决定一个适用于整张圆盘的下界，该下界不随 z 改变。",
+      "scope_and_credit": "逐字证据为 README 第 7 行、Target 第 7 行。常数和最小值形式见 Altizio 的 Remark 3 第 2 项。https://arxiv.org/pdf/2511.03847v1#page=16 https://arxiv.org/pdf/2511.03847v1#page=19 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/Reg/D5/S3/Zeros/AltizioStrongDiskBound.lean#L20-L42",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非严格结论允许 n = 1 的全盘等号，以及 1 ≤ n ≤ 6 时 z = 1 的等号。圆周证明在 z = 1 直接求和，覆盖几何商的分母为零处。",
+      "clause": "uniform-inequality",
+      "conclusion": "对圆周点设 u = |w−1|²。圆周恒等式给出 2 Re w = 2+u、|w|² = 1+2u。用 w 与其共轭的幂递推，平方模由 Q₀ = 0、Q₁ = 1 以及 Qₙ₊₂ = (2+u)Qₙ₊₁ − (1+2u)Qₙ + (1+2u)ⁿ⁺¹ + 1 得出。1 ≤ n ≤ 11 时证书的非常数系数非负，给出 Qₙ(u) ≥ n²。12 ≤ n ≤ 15 时写 Qₙ(u) = n² + au + bu² + u³H(u)，b > 0，H 在 u ≥ 0 时非负。配方所需的 4b(n²−100)−a² 依次为 230384、398840、572663、717500，故 Qₙ(u) > 100，得到 |Gₙ(w)| > 10 > 2π。\n\nn ≥ 16 时先由共轭对称性取上半圆。w = 1 时 |Gₙ(w)| = n > 2π。其余点设 s = |w−1|、r = |w|、x = ns、φ = n arg(w)。恒等式 s²|Gₙ(w)|² = (rⁿ−1)² + 4rⁿ sin²(φ/2) 给出三段估计。x ≥ 2π 时 rⁿ−1 ≥ s(x + n(n−2)s³/2) > sx。x ≤ 4π/3 时，正弦弦线界与 s ≤ √(rⁿ) arg(w) 给出 2√(rⁿ) sin(φ/2) ≥ 3√3 ns/(4π) > 2πs。中间段用 π ≤ φ ≤ x 与 sin(φ/2) ≥ (2π−x)/π，得平方模至少为 x² + (n−2)x⁴/n² + n²(2π−x)²/π⁴。把四次项用 x ≥ 4π/3 下估并配方，余项为 π⁴/n² 乘以 256(n−2)/81−4π²，该量因 n ≥ 16 和 π² < 10 为正。三段均推出 |Gₙ(w)| > 2π。最后用 min 的两条上界和 |Gₙ(w)| ≤ |Gₙ(z)| 得到冻结结论。",
+      "definitions": "右端的复范数是对完成求和所得复数取模。原文 |(z)ₙ| ≥ min(n, 2π) 与目标把下界写在左侧的 ≤ 是同一比较。",
+      "dependencies": "固定证明先取圆周见证，再用有限证书或大长度的解析估计，最后用 le_trans 转移回给定点。https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L42-L80 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L110-L219 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L268-L308 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L502-L708",
+      "hypotheses": "给定任意正整数 n 与 z ∈ B，闭圆盘上的最小模归约给出 |w−2| = 1 且 |Gₙ(w)| ≤ |Gₙ(z)|。",
+      "nonvacuity": "例如 n = 2、z = 1 得下界与模同为 2。取 n = 16、z = 2，模为 2¹⁶−1，大于 2π。",
+      "quantifiers": "对每一对满足前提的 n 和 z 断言同一不等式。结论的两个实数操作数分别取自 n 与整段有限和。",
+      "scope_and_credit": "逐字证据为 README 第 7 行、Target 第 7 行。David Altizio 提出该猜想，Trureturing 贡献者给出完整的 Lean 定理 result。https://arxiv.org/pdf/2511.03847v1#page=19 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L698-L708",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ef374bc22b01e22ef27443bf1a9163e2a54c9385cf7cc09ff3c9edc7196d866f",
+  "repository": "lean4human/L4H-20261214-202246-8E5C-AltizioUniformGeometricSumLowerBoundOnDisk",
+  "reviewer_operation": "site-review-bE43tTS7qAtBau2Q8WtBWkkPrrhvGHGavXMNXkfKUpM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-202246-8E5C-AltizioUniformGeometricSumLowerBoundOnDisk 的冻结修订为 1。审查上下文与 HTTP 200 的管理回执正文相等，题号、管理登记、源提交和 Target 摘要与冻结清单相符。README 第 1、5 至 8、12、16 行的标题、陈述、出处和定义与登记及其英文版逐字相符。登记的 leanStatement 解码后与 Target.lean 逐字节相等，含末尾换行。重算 Target 的 SHA-256 与冻结摘要相同。原始 PDF 的 SHA-256 及五个 Trureturing 快照的 SHA-256 与 Git blob 标识均与 intake 的 identity.json 相符。\n\n固定 PDF 首页署名 David Altizio。第 19 页 Remark 3 第 2 项写道 “We conjecture the stronger bound |(z)ₙ| ≥ min(n, 2π).” 这一句继承第 16 页 Theorem 8 的正整数 n 和 z ∈ B 两项假设。第 4 页定义 (z)ₙ 及其在 1 的取值，第 9 页定义闭圆盘 B，第 15 页在本节开头再次明确该集合。Theorem 8 正式证明的是 min(n, 11/2)。第 19 页 Remark 3 第 1 项及第 20 页 Remark 4 各有独立陈述。正文中的正整数、闭盘、整段求和、模和未归一化下界在冻结命题中全部保留。https://arxiv.org/pdf/2511.03847v1#page=1 https://arxiv.org/pdf/2511.03847v1#page=4 https://arxiv.org/pdf/2511.03847v1#page=9 https://arxiv.org/pdf/2511.03847v1#page=15 https://arxiv.org/pdf/2511.03847v1#page=16 https://arxiv.org/pdf/2511.03847v1#page=19 https://arxiv.org/pdf/2511.03847v1#page=20\n\n登记引用依次定位 Altizio 的猜想、符号、圆盘和 Trureturing 的先前解答。上游提交 6f15197a76bdfa4c5c7527834a3473a82aabbc8c 的 claim 正文与冻结命题正文逐字相同。result 从任意满足假设的 n 和 z 出发，取圆周点 w，使 w 处的几何和模不超过 z 处的几何和模，用 n ≤ 15 或 n ≥ 16 的圆周估计及传递性完成原命题。Reg 以 Iff.rfl 把 claim 对应到带实数下界的 Law，并在 n = 1、z = 2 处验证把下界加一会失败。Blueprint 记录 proved 和 std3，dossier 明确定位 Altizio 的 Remark 3 第 2 项，Library 确认作者、版本及 DOI，并注明另有 Remark 4 的分类问题。上游编译结论采用随附来源记录，本次对证明接口和论证作静态核对。https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L38-L70 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/D5/S3/Zeros/AltizioStrongDiskBound.lean#L698-L708 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/Reg/D5/S3/Zeros/AltizioStrongDiskBound.lean#L20-L55 https://github.com/the-omega-institute/trureturing/blob/6f15197a76bdfa4c5c7527834a3473a82aabbc8c/Blueprint/D5/S3/Zeros/AltizioStrongDiskBound.md\n\n实际接受的格式以 Daugherty 猜想 6.2 在 source-batch-submit-2013/daugherty-conjecture-6-2 下的 request.json、response.json、after.json 和 disclosure.json 核对。回执为 HTTP 200，后续状态为 submitted，披露记录的 outcome 为 accepted。剔除 agentDisclosure 后按键排序并紧凑序列化的请求 SHA-256 为 315e6207c6f9007c65900b42a7ed421fe0b8058528718f75389f63854738e383，与披露记录的 requestDigest 相符。Ateş 样例与该请求采用相同字段和类型。本件使用同样的双语纯文本 reading、逐字证据对、review_scope、逐条审计字段及 supported 和 matches 枚举值。",
+  "source_digest": "e232a6f53cdbcc64d9d0b974f92cbfbb7161fd971ac84b0575b991a7ca10d276",
+  "target_id": "proposition"
+}
